@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Stretched the arch background to fill its container: full width in portrait
+  and the full second (right) half in landscape (`preserveAspectRatio="none"`
+  on the arch SVGs), with the soft arch layers restored in the Flutter-like
+  order and colour.
+- Updated README screenshots.
+
 ## 1.0.0
 
 Complete rewrite as a TypeScript + Express web app and Chromium kiosk,

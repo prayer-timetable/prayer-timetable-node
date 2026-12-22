@@ -1,6 +1,6 @@
 {
   "name": "prayer-timetable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Prayer timetable display for Raspberry Pi: Node.js + TypeScript kiosk web app with LAN admin, Irish city timetables, 13 themes, jamaah/join rules, Hijri calendar and overlays.",
   "keywords": [
     "prayer",

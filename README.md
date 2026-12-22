@@ -7,7 +7,7 @@ Flutter deployment: the same 28 Irish city timetables, 13 themes, jamaah/join
 rules, Jumu'ah and Hijri handling, overlays and multilingual content, packaged
 as a LAN-administered web app with a Chromium kiosk front end.
 
-Published as **`prayer-timetable@1.0.0`** on npm.
+Published as **`prayer-timetable@1.0.1`** on npm.
 
 ![Landscape timetable](docs/images/landscape.png)
 
