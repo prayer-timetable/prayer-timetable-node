@@ -9,35 +9,52 @@ describe('bundled Irish timetable data', () => {
     expect(CITIES.map((city) => city.id)).toContain('dublin')
     expect(CITIES.map((city) => city.id)).toContain('wexford')
 
+    const failures: string[] = []
     for (const city of CITIES) {
       for (const year of [2026, 2028]) {
         const map = cityTimetable(city.id, year)
-        expect(Object.keys(map)).toHaveLength(12)
+        if (Object.keys(map).length !== 12) failures.push(`${city.id} ${year}: months`)
         for (let month = 1; month <= 12; month++) {
           const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate()
           const monthMap = map[String(month)] ?? map[month]
-          expect(monthMap, `${city.id} ${year}-${month}`).toBeTruthy()
+          if (!monthMap) {
+            failures.push(`${city.id} ${year}-${month}: missing month`)
+            continue
+          }
+          const keyCount = Object.keys(monthMap).length
           if (month === 2 && year !== 2028) {
             // Non-leap February maps normally carry 28 days (Dublin keeps a
             // duplicate 29th row from the source data, never looked up).
-            expect(Object.keys(monthMap!).length).toBeGreaterThanOrEqual(28)
-          } else {
-            expect(Object.keys(monthMap!)).toHaveLength(daysInMonth)
+            if (keyCount < 28) failures.push(`${city.id} ${year}-${month}: ${keyCount} days`)
+          } else if (keyCount !== daysInMonth) {
+            failures.push(`${city.id} ${year}-${month}: ${keyCount} days != ${daysInMonth}`)
           }
           for (let day = 1; day <= daysInMonth; day++) {
-            const dayTimes = monthMap![String(day)] ?? monthMap![day]
-            expect(dayTimes).toHaveLength(6)
-            for (const pair of dayTimes!) {
-              expect(pair).toHaveLength(2)
-              expect(pair[0]).toBeGreaterThanOrEqual(0)
-              expect(pair[0]).toBeLessThanOrEqual(23)
-              expect(pair[1]).toBeGreaterThanOrEqual(0)
-              expect(pair[1]).toBeLessThanOrEqual(59)
+            const dayTimes = monthMap[String(day)] ?? monthMap[day]
+            if (!dayTimes || dayTimes.length !== 6) {
+              failures.push(`${city.id} ${year}-${month}-${day}: prayer count`)
+              continue
+            }
+            for (const pair of dayTimes) {
+              if (
+                pair.length !== 2 ||
+                !Number.isInteger(pair[0]) ||
+                !Number.isInteger(pair[1]) ||
+                pair[0] < 0 ||
+                pair[0] > 23 ||
+                pair[1] < 0 ||
+                pair[1] > 59
+              ) {
+                failures.push(
+                  `${city.id} ${year}-${month}-${day}: bad time ${JSON.stringify(pair)}`,
+                )
+              }
             }
           }
         }
       }
     }
+    expect(failures.slice(0, 20)).toEqual([])
   })
 
   it('selects leap-year tables using the Dart/Kotlin year % 4 rule', () => {
