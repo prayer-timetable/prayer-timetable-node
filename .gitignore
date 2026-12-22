@@ -1,8 +1,8 @@
 node_modules/
 dist/
 coverage/
-.data/
-data/
+/.data/
+/data/
 *.log
 npm-debug.log*
 .DS_Store
