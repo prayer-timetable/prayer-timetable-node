@@ -126,7 +126,7 @@ body.kiosk-body {
   width: 50%;
   height: calc(100% - var(--footer-h));
   background: var(--primary-container);
-  opacity: 0.78;
+  opacity: 0.35;
 }
 
 .bg-arches {
@@ -139,7 +139,9 @@ body.kiosk-body {
 }
 
 .layout-landscape .bg-arches {
-  left: 50%;
+  left: 0;
+  right: auto;
+  width: 50%;
   bottom: var(--footer-h);
 }
 
@@ -154,46 +156,40 @@ body.kiosk-body {
   mask-repeat: no-repeat;
 }
 
-.layout-portrait .arch-border {
-  -webkit-mask-image: url('/images/arch-border.svg');
-  mask-image: url('/images/arch-border.svg');
-  background: var(--on-primary-container);
-  opacity: 0.35;
+.layout-portrait .arch-main {
+  -webkit-mask-image: url('/images/arch-main.svg');
+  mask-image: url('/images/arch-main.svg');
+  background: var(--surface);
+  opacity: 0.59;
 }
 
 .layout-portrait .arch-top {
   -webkit-mask-image: url('/images/arch-top.svg');
   mask-image: url('/images/arch-top.svg');
   background: var(--primary-container);
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
-.layout-portrait .arch-main {
-  -webkit-mask-image: url('/images/arch-main.svg');
-  mask-image: url('/images/arch-main.svg');
-  background: var(--surface);
-  opacity: 0.5;
-}
-
-.layout-landscape .arch-border {
-  -webkit-mask-image: url('/images/arch-border-alt.svg');
-  mask-image: url('/images/arch-border-alt.svg');
-  background: var(--on-primary-container);
-  opacity: 0.35;
-}
-
-.layout-landscape .arch-top {
-  -webkit-mask-image: url('/images/arch-top-alt.svg');
-  mask-image: url('/images/arch-top-alt.svg');
-  background: var(--primary-container);
-  opacity: 0.75;
+.layout-portrait .arch-border {
+  display: none;
 }
 
 .layout-landscape .arch-main {
   -webkit-mask-image: url('/images/arch-main-alt.svg');
   mask-image: url('/images/arch-main-alt.svg');
   background: var(--surface);
-  opacity: 0.5;
+  opacity: 0.59;
+}
+
+.layout-landscape .arch-top {
+  -webkit-mask-image: url('/images/arch-top-alt.svg');
+  mask-image: url('/images/arch-top-alt.svg');
+  background: var(--primary-container);
+  opacity: 0.78;
+}
+
+.layout-landscape .arch-border {
+  display: none;
 }
 
 .screen-content {

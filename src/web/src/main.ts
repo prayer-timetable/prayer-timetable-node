@@ -85,9 +85,9 @@ function kioskTemplate(): string {
       <div class="bg-pattern"></div>
       <div class="bg-left"></div>
       <div class="bg-arches">
-        <div class="arch arch-border"></div>
-        <div class="arch arch-top"></div>
         <div class="arch arch-main"></div>
+        <div class="arch arch-top"></div>
+        <div class="arch arch-border"></div>
       </div>
     </div>
     <div class="screen-content">
