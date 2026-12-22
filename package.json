@@ -1,45 +1,86 @@
 {
   "name": "prayer-timetable",
-  "version": "0.4.3",
+  "version": "1.0.0",
+  "description": "Prayer timetable display for Raspberry Pi: Node.js + TypeScript kiosk web app with LAN admin, Irish city timetables, 13 themes, jamaah/join rules, Hijri calendar and overlays.",
+  "keywords": [
+    "prayer",
+    "timetable",
+    "muslim",
+    "muslim prayer",
+    "prayer timetable",
+    "raspberry-pi",
+    "kiosk",
+    "masjid",
+    "mosque",
+    "jamaah",
+    "iqamah",
+    "hijri"
+  ],
+  "author": "Ensar <ensar@farend.net>",
   "license": "MIT",
-  "homepage": "http://ensar.me/",
-  "private": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "prayer-timetable": "./bin/prayer-timetable.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "deploy",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "node ./bin/www",
-    "dev": "cross-env NODE_ENV=dev nodemon ./bin/www -e js,css,pug,json,pass",
-    "test": "ava"
+    "build": "npm run build:server && npm run build:web",
+    "build:server": "tsup",
+    "build:web": "vite build",
+    "clean": "rimraf dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:dist": "node test/smoke.mjs",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run clean && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm run test:dist"
   },
   "dependencies": {
-    "bcrypt": "^1.0.3",
-    "body-parser": "~1.16.0",
-    "cookie-parser": "^1.4.3",
-    "debug": "~2.6.0",
-    "express": "~4.14.1",
-    "express-validator": "^3.1.2",
-    "fs-extra": "^4.0.2",
-    "http-auth": "^3.1.3",
-    "jquery": "^3.5.0",
-    "jsonfile": "^2.4.0",
-    "moment": "^2.17.1",
-    "moment-hijri": "^2.0.1",
-    "moment-timezone": "^0.5.14",
-    "morgan": "~1.7.0",
-    "pug": "^2.0.0-beta11",
-    "reload": "^1.1.1",
-    "serve-favicon": "~2.3.2",
-    "shelljs": "^0.7.8",
-    "string": "^3.3.3",
-    "watch": "^1.0.2"
+    "express": "^5.1.0",
+    "prayer-timetable-lib": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/express": "^5.0.5",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.1",
+    "prettier": "^3.7.4",
+    "rimraf": "^6.1.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.2.4",
+    "vitest": "^3.2.4"
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/ench0/prayer-timetable.git"
+    "url": "git+https://github.com/prayer-timetable/prayer-timetable-node.git"
   },
-  "engines": {
-    "node": ">= 7"
-  },
-  "devDependencies": {
-    "ava": "^0.22.0",
-    "cross-env": "^5.1.1"
+  "homepage": "https://github.com/prayer-timetable/prayer-timetable-node#readme",
+  "bugs": {
+    "url": "https://github.com/prayer-timetable/prayer-timetable-node/issues"
   }
 }

@@ -1,0 +1,23 @@
+[Unit]
+Description=Prayer Timetable web server
+Documentation=https://github.com/prayer-timetable/prayer-timetable-node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=prayer
+Group=prayer
+WorkingDirectory=/var/lib/prayer-timetable
+ExecStart=/usr/local/bin/prayer-timetable --host 0.0.0.0 --port 3000 --data-dir /var/lib/prayer-timetable
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/prayer-timetable
+
+[Install]
+WantedBy=multi-user.target
