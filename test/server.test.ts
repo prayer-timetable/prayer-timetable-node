@@ -6,6 +6,7 @@ import type { AddressInfo } from 'node:net'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createApp, type CreateAppOptions } from '../src/server/index.js'
 import { ConfigStore } from '../src/server/store.js'
+import { VERSION } from '../src/server/version.js'
 import type { AdminConfigResponse, StateResponse } from '../src/shared/types.js'
 
 const FIXED_NOW = new Date('2026-01-15T12:00:00.000Z')
@@ -69,11 +70,11 @@ describe('server API', () => {
     const health = await getJson<{ ok: boolean; version: string }>(`${srv.base}/api/health`)
     expect(health.status).toBe(200)
     expect(health.body.ok).toBe(true)
-    expect(health.body.version).toBe('1.0.0')
+    expect(health.body.version).toBe(VERSION)
 
     const state = await getJson<StateResponse>(`${srv.base}/api/state`)
     expect(state.status).toBe(200)
-    expect(state.body.version).toBe('1.0.0')
+    expect(state.body.version).toBe(VERSION)
     expect(state.body.timezone).toBe('Europe/Dublin')
     expect(state.body.now).toBe(FIXED_NOW.getTime())
     expect(state.body.days.today.prayers).toHaveLength(6)
@@ -107,7 +108,7 @@ describe('server API', () => {
     expect(ok.status).toBe(200)
     expect(ok.body.prefs.city).toBe('dublin')
     expect(ok.body.settings.jamaahPerPrayer).toHaveLength(6)
-    expect(ok.body.status.version).toBe('1.0.0')
+    expect(ok.body.status.version).toBe(VERSION)
     expect(ok.body.status.dataDir).toBe(srv.dataDir)
     expect(ok.body.status.hasCustomLogo).toBe(false)
     expect(ok.body.status.localIp.length).toBeGreaterThan(0)
