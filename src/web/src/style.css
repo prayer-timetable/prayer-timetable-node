@@ -169,7 +169,10 @@ body.kiosk-body {
 }
 
 .layout-portrait .arch-border {
-  display: none;
+  -webkit-mask-image: url('/images/arch-border.svg');
+  mask-image: url('/images/arch-border.svg');
+  background: var(--primary-container);
+  opacity: 1;
 }
 
 .layout-landscape .arch-main {
@@ -187,7 +190,10 @@ body.kiosk-body {
 }
 
 .layout-landscape .arch-border {
-  display: none;
+  -webkit-mask-image: url('/images/arch-border-alt.svg');
+  mask-image: url('/images/arch-border-alt.svg');
+  background: var(--primary-container);
+  opacity: 1;
 }
 
 .screen-content {
