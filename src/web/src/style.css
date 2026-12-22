@@ -126,7 +126,7 @@ body.kiosk-body {
   width: 50%;
   height: calc(100% - var(--footer-h));
   background: var(--primary-container);
-  opacity: 0.35;
+  opacity: 0.78;
 }
 
 .bg-arches {
@@ -139,9 +139,7 @@ body.kiosk-body {
 }
 
 .layout-landscape .bg-arches {
-  left: 0;
-  right: auto;
-  width: 50%;
+  left: 50%;
   bottom: var(--footer-h);
 }
 
